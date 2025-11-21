@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Maestro Agloob Q4</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- React & ReactDOM -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- Babel -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Animaciones personalizadas para el fondo */
+        @keyframes blob {
+            0% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0px, 0px) scale(1); }
+        }
+        .animate-blob { animation: blob 7s infinite; }
+        .animation-delay-2000 { animation-delay: 2s; }
+        .animation-delay-4000 { animation-delay: 4s; }
+        
+        .fade-in-up { animation: fadeInUp 0.5s ease-out forwards; opacity: 0; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        // --- DATOS DEL DOCUMENTO MAESTRO ---
+        const strategyData = [
+            {
+                id: 'red',
+                title: 'BLOQUE 1: CÓDIGO ROJO',
+                subtitle: 'Intervención Crítica Inmediata',
+                description: 'Cuentas que requieren acción hoy mismo para evitar cierres o frenar pérdidas masivas.',
+                colorTheme: 'red',
+                icon: 'Alert',
+                clients: [
+                    {
+                        name: 'Votum World',
+                        category: 'Bienestar / Mascotas',
+                        status: 'Riesgo Crítico',
+                        diagnosis: 'Cuenta en riesgo de cierre. El algoritmo ha frenado las ventas a cero por el uso de "Claims Médicos" prohibidos ("ansiedad", "dolor").',
+                        actions: [
+                            { title: 'Limpieza (Compliance)', desc: 'Eliminar claims médicos HOY. Sustituir "Cura la ansiedad" por "Apoya la calma natural".' },
+                            { title: 'Pivote Q4 (Pirotecnia)', desc: 'Nuevo enfoque: "Fórmula Natural para Ruidos Fuertes y Fiestas".' },
+                            { title: 'Pack Nochevieja', desc: 'Crear bundle "Nochevieja Tranquila" para subir ticket medio.' }
+                        ],
+                        creative: '"Noche de Paz, de verdad: Imagina brindar en Nochevieja sabiendo que tu perro descansa tranquilo".'
+                    },
+                    {
+                        name: 'BabyKeeper',
+                        category: 'Puericultura',
+                        status: 'Stock Desalineado',
+                        diagnosis: 'Tenemos un "Ferrari sin gasolina". El Best Seller está AGOTADO, pero seguimos enviándole tráfico mental.',
+                        actions: [
+                            { title: 'Tráfico Pivotante', desc: 'Desviar 100% de Ads a los SKUs "herederos" (conversión >16%).' },
+                            { title: 'Oferta Táctica', desc: 'Activar cupón del 10% para recuperar visibilidad.' },
+                            { title: 'Neuromarketing', desc: 'Cambiar bullet de "olor" a "Garantía de Higiene Estéril".' }
+                        ],
+                        creative: '"Higiene Quirúrgica desde Fábrica: Si huele a nuevo, es garantía de que ha viajado sellado herméticamente".'
+                    },
+                    {
+                        name: 'Zafra Marroquineros',
+                        category: 'Moda',
+                        status: 'Alerta Conversión (0.6%)',
+                        diagnosis: 'Mucho tráfico (+57%) pero pocas ventas. El cliente "mira escaparates" pero no compra. Fuga de rentabilidad.',
+                        actions: [
+                            { title: 'Rescate Matemático', desc: 'Activar Cupón 5€ YA. Objetivo: subir conversión al 1.2% (+81% facturación).' },
+                            { title: 'Efecto Regalo', desc: 'Subir foto de "Unboxing" (Caja Premium) a la galería.' },
+                            { title: 'Defensa Calidad', desc: 'Añadir copy sobre Piel de Ubrique y sello RFID Block.' }
+                        ],
+                        creative: '"El regalo empieza mucho antes de abrirla. Presentación premium incluida".'
+                    }
+                ]
+            },
+            {
+                id: 'blue',
+                title: 'BLOQUE 2: GIGANTES DORMIDOS',
+                subtitle: 'Activación B2B y Nicho',
+                description: 'Cuentas con potencial industrial o logístico desaprovechado.',
+                colorTheme: 'blue',
+                icon: 'Factory',
+                clients: [
+                    {
+                        name: 'Redes Benimeli',
+                        category: 'Industria / Deporte',
+                        status: 'Potencial B2B Latente',
+                        diagnosis: 'Productos mal etiquetados para invierno ("Suelo de Camping") y falta de agresividad B2B.',
+                        actions: [
+                            { title: 'Winter Shield', desc: 'Renombrar lona a "Protección Leña y Muebles Jardín Invierno".' },
+                            { title: 'Caza-Presupuestos', desc: 'Atacar cierre de presupuesto anual de Ayuntamientos/Clubes.' },
+                            { title: 'Pricing B2B', desc: 'Activar descuentos agresivos (-32% en 10 packs). 660% más beneficio neto.' }
+                        ],
+                        creative: 'Estrategia de Volumen: "Renueva las porterías antes del cierre fiscal. Precios especiales Ayuntamientos".'
+                    },
+                    {
+                        name: 'La Corberana',
+                        category: 'Químicos',
+                        status: 'Punto Muerto Estacional',
+                        diagnosis: 'Catálogo enfocado en piscinas (verano) con rotura de stock en productos de invierno (Repelente).',
+                        actions: [
+                            { title: 'Logística Urgente', desc: 'Enviar stock de Repelente y Clorin (Invierno).' },
+                            { title: 'Arranque Vine', desc: 'Inscribir en Amazon Vine (Break-even con solo 17 ventas).' },
+                            { title: 'Enfoque Negocio', desc: 'Vender el repelente como "Fachadas Impecables para Navidad".' }
+                        ],
+                        creative: '"Protege la imagen de tu negocio ante micciones en la campaña navideña".'
+                    },
+                    {
+                        name: 'Mamparas Online',
+                        category: 'Hogar',
+                        status: 'Freno por Confianza',
+                        diagnosis: 'El cliente teme que el cristal llegue roto o tener que subirlo a pie de calle.',
+                        actions: [
+                            { title: 'Confianza Visual', desc: 'Subir foto de "Caja Blindada" y explicar garantía reposición 24h.' },
+                            { title: 'Reforma Express', desc: 'Destacar en título: "Entrega 2-4 Días - Ideal Navidad".' },
+                            { title: 'Descuento B2B', desc: 'Descuento por cantidad para reformistas (ahorro logístico).' }
+                        ],
+                        creative: '"No tengas miedo a que llegue rota... hemos blindado la caja".'
+                    }
+                ]
+            },
+            {
+                id: 'purple',
+                title: 'BLOQUE 3: ESTRELLAS DE NAVIDAD',
+                subtitle: 'Maximización y Deseo',
+                description: 'Cuentas listas para escalar ventas por emoción, estética y oportunidad estacional.',
+                colorTheme: 'purple',
+                icon: 'Star',
+                clients: [
+                    {
+                        name: 'Marpen Group',
+                        category: 'Licencias Deportivas',
+                        status: 'Crecimiento Exponencial',
+                        diagnosis: 'Nuestro "Unicornio". Crecimiento +115% pero perdiendo ventas corporativas.',
+                        actions: [
+                            { title: 'Estrategia Corporativa', desc: 'Precios escalonados para Cestas de Navidad (-8% a -15%).' },
+                            { title: 'Pasión', desc: 'Copy emocional: "El Bernabéu en tus pies".' },
+                            { title: 'Autenticidad', desc: 'Foto del Holograma Oficial para combatir falsificaciones.' }
+                        ],
+                        creative: '"Regalo perfecto de Navidad para auténticos madridistas. Producto Oficial".'
+                    },
+                    {
+                        name: 'CDM',
+                        category: 'Cosmética',
+                        status: 'Funcional (No Aspiracional)',
+                        diagnosis: 'Percepción de "Farmacia Aburrida". Falta el "brillo" visual para ser regalable.',
+                        actions: [
+                            { title: 'Glow Up Visual', desc: 'Subir fotos de texturas ("Smear") con copy sensorial.' },
+                            { title: 'Packs Regalo', desc: 'Virtual Bundles: "Kit Experto Anti-Brotes" (Limpiador -25%).' },
+                            { title: 'Educación', desc: 'Infografía "Skin Cycling" para vender rutina completa.' }
+                        ],
+                        creative: '"Se funde al instante, cero grasa. Alivio que respira".'
+                    },
+                    {
+                        name: 'Plastimyr Bebés',
+                        category: 'Puericultura Pesada',
+                        status: 'Riesgo Devoluciones',
+                        diagnosis: 'Batalla de utilidad vs. diseño. Quejas por montaje difícil.',
+                        actions: [
+                            { title: 'Nicho Abuelos', desc: 'Vender trona como solución compacta para "Casa de los Abuelos".' },
+                            { title: 'Anti-Devolución', desc: 'Imagen "Semáforo de Montaje" (Pasos 1-2-3).' },
+                            { title: 'Packs', desc: 'Bundle "Kit Primera Papilla" para subir ticket.' }
+                        ],
+                        creative: '"Cabe detrás de una puerta. Tenla lista para cuando lleguen los nietos".'
+                    }
+                ]
+            }
+        ];
+
+        // --- COMPONENTES ---
+
+        // SVG Icons Simples
+        const Icon = ({ name, className }) => {
+            if (name === 'Alert') return <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>;
+            if (name === 'Factory') return <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></svg>;
+            if (name === 'Star') return <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>;
+            if (name === 'Check') return <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>;
+            if (name === 'Bulb') return <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-1 1.5-2 1.5-3.5A6 6 0 0 0 6 8c0 1 .5 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>;
+            return null;
+        };
+
+        const ClientCard = ({ client, theme, index }) => {
+            const colors = {
+                red: { border: 'border-red-500', badge: 'bg-red-500 text-white', check: 'text-red-500', subtle: 'bg-red-50' },
+                blue: { border: 'border-blue-500', badge: 'bg-blue-500 text-white', check: 'text-blue-500', subtle: 'bg-blue-50' },
+                purple: { border: 'border-purple-500', badge: 'bg-purple-500 text-white', check: 'text-purple-500', subtle: 'bg-purple-50' }
+            }[theme];
+
+            return (
+                <div className={`bg-white/95 backdrop-blur-sm rounded-xl p-6 border-t-4 ${colors.border} shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 fade-in-up`} style={{animationDelay: `${index * 100}ms`}}>
+                    {/* Header Card */}
+                    <div className="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 className="text-xl font-bold text-slate-800">{client.name}</h3>
+                            <p className="text-sm text-slate-500 font-medium">{client.category}</p>
+                        </div>
+                        <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow-md ${colors.badge}`}>
+                            {client.status}
+                        </span>
+                    </div>
+
+                    {/* Diagnóstico */}
+                    <div className="mb-6 bg-slate-50 p-4 rounded-lg border border-slate-100">
+                        <p className="text-sm text-slate-700">
+                            <span className="font-bold block text-slate-900 mb-1">Diagnóstico:</span>
+                            {client.diagnosis}
+                        </p>
+                    </div>
+
+                    {/* Plan de Choque */}
+                    <div className="mb-6 flex-grow">
+                        <h4 className="text-xs font-extrabold text-slate-400 uppercase tracking-wider mb-3 border-b border-slate-100 pb-2">Plan de Choque (7 Días)</h4>
+                        <ul className="space-y-3">
+                            {client.actions.map((action, i) => (
+                                <li key={i} className="flex items-start">
+                                    <Icon name="Check" className={`w-5 h-5 mr-2 flex-shrink-0 mt-0.5 ${colors.check}`} />
+                                    <div>
+                                        <span className="font-bold text-slate-800 text-sm block">{action.title}</span>
+                                        <span className="text-slate-600 text-xs leading-snug">{action.desc}</span>
+                                    </div>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    {/* Creative Angle */}
+                    <div className={`mt-auto p-4 rounded-lg border border-dashed ${colors.border} border-opacity-30 ${colors.subtle}`}>
+                        <div className="flex items-start gap-2">
+                            <Icon name="Bulb" className={`w-5 h-5 flex-shrink-0 ${colors.check}`} />
+                            <div>
+                                <span className="block text-xs font-bold uppercase tracking-wide opacity-70 mb-1 text-slate-700">Estrategia Q4</span>
+                                <p className="text-sm italic text-slate-800 font-medium">
+                                    {client.creative}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const App = () => {
+            const [activeTab, setActiveTab] = useState('red');
+            const currentData = strategyData.find(d => d.id === activeTab);
+
+            return (
+                <div className="min-h-screen bg-gradient-to-br from-[#0da7e0] to-[#0077b6] font-sans pb-12 relative overflow-hidden">
+                    
+                    {/* Animated Background Elements - Adjusted for visibility on blue */}
+                    <div className="absolute inset-0 overflow-hidden pointer-events-none">
+                        <div className="absolute top-20 left-10 w-72 h-72 bg-white/10 rounded-full blur-3xl animate-blob"></div>
+                        <div className="absolute top-40 right-20 w-96 h-96 bg-cyan-300/20 rounded-full blur-3xl animate-blob animation-delay-2000"></div>
+                        <div className="absolute bottom-20 left-1/3 w-80 h-80 bg-teal-400/10 rounded-full blur-3xl animate-blob animation-delay-4000"></div>
+                    </div>
+
+                    {/* Header */}
+                    <header className="relative text-white py-12 px-4 mb-8 border-b border-white/10 bg-white/5 backdrop-blur-sm">
+                        <div className="max-w-6xl mx-auto">
+                            <div className="inline-block mb-4">
+                                <span className="bg-white/20 text-white text-xs font-bold px-4 py-2 rounded-full uppercase tracking-wider shadow-lg animate-pulse border border-white/30">
+                                    Q4 2025 • Estrategia Activa
+                                </span>
+                            </div>
+                            <h1 className="text-4xl md:text-6xl font-black mb-4 tracking-tight text-white drop-shadow-lg">
+                                Plan Maestro Agloob 🚀
+                            </h1>
+                            <p className="text-white/90 text-xl mb-8 max-w-3xl font-light leading-relaxed">
+                                Auditoría Integral y Estrategias de Reactivación • 9 Cuentas Transformacionales
+                            </p>
+                            
+                            <div className="flex flex-wrap gap-4 text-sm">
+                                <div className="bg-white/10 backdrop-blur-md px-5 py-3 rounded-2xl flex items-center border border-white/20 hover:bg-white/20 transition-all duration-300 cursor-default">
+                                    <span className="w-3 h-3 bg-red-500 rounded-full mr-3 shadow-[0_0_10px_rgba(239,68,68,0.8)]"></span> 
+                                    <span className="font-semibold tracking-wide text-white">3 Cuentas Críticas</span>
+                                </div>
+                                <div className="bg-white/10 backdrop-blur-md px-5 py-3 rounded-2xl flex items-center border border-white/20 hover:bg-white/20 transition-all duration-300 cursor-default">
+                                    <span className="w-3 h-3 bg-blue-500 rounded-full mr-3 shadow-[0_0_10px_rgba(59,130,246,0.8)]"></span> 
+                                    <span className="font-semibold tracking-wide text-white">3 Oportunidades B2B</span>
+                                </div>
+                                <div className="bg-white/10 backdrop-blur-md px-5 py-3 rounded-2xl flex items-center border border-white/20 hover:bg-white/20 transition-all duration-300 cursor-default">
+                                    <span className="w-3 h-3 bg-purple-500 rounded-full mr-3 shadow-[0_0_10px_rgba(168,85,247,0.8)]"></span> 
+                                    <span className="font-semibold tracking-wide text-white">3 Estrellas Navidad</span>
+                                </div>
+                            </div>
+                        </div>
+                    </header>
+
+                    {/* Tabs de Navegación */}
+                    <div className="max-w-6xl mx-auto px-4 mb-10 relative z-10">
+                        <div className="flex flex-col md:flex-row gap-4">
+                            {strategyData.map((block) => {
+                                const isActive = activeTab === block.id;
+                                
+                                let activeClass = '';
+                                let iconColor = '';
+                                
+                                if (block.id === 'red') { activeClass = 'bg-white text-slate-900 ring-2 ring-white shadow-xl'; iconColor = 'text-red-600 bg-red-100'; }
+                                if (block.id === 'blue') { activeClass = 'bg-white text-slate-900 ring-2 ring-white shadow-xl'; iconColor = 'text-blue-600 bg-blue-100'; }
+                                if (block.id === 'purple') { activeClass = 'bg-white text-slate-900 ring-2 ring-white shadow-xl'; iconColor = 'text-purple-600 bg-purple-100'; }
+
+                                const inactiveClass = 'bg-white/10 text-white border border-white/20 hover:bg-white/20 transition-colors';
+
+                                return (
+                                    <button
+                                        key={block.id}
+                                        onClick={() => setActiveTab(block.id)}
+                                        className={`flex-1 p-5 rounded-2xl transition-all duration-300 flex items-center md:justify-start gap-4 text-left transform ${isActive ? activeClass + ' -translate-y-1' : inactiveClass}`}
+                                    >
+                                        <div className={`p-3 rounded-xl ${isActive ? iconColor : 'bg-white/10 text-white'}`}>
+                                            <Icon name={block.icon} className="w-6 h-6" />
+                                        </div>
+                                        <div>
+                                            <span className="block font-bold text-lg tracking-tight">{block.title}</span>
+                                            <span className="text-xs uppercase tracking-wider font-semibold opacity-80 block mt-1">{block.subtitle}</span>
+                                        </div>
+                                    </button>
+                                )
+                            })}
+                        </div>
+                    </div>
+
+                    {/* Contenido Principal */}
+                    <main className="max-w-6xl mx-auto px-4 relative z-10">
+                        <div className="mb-8 p-6 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-white">
+                            <h2 className="text-3xl font-bold mb-2">
+                                {currentData.subtitle}
+                            </h2>
+                            <p className="text-white/90 max-w-3xl text-lg">{currentData.description}</p>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            {currentData.clients.map((client, index) => (
+                                <ClientCard key={index} client={client} theme={activeTab} index={index} />
+                            ))}
+                        </div>
+                    </main>
+                    
+                    <footer className="max-w-6xl mx-auto px-4 mt-20 pt-8 border-t border-white/20 text-center text-white/60 text-sm relative z-10">
+                        <p>© 2025 Agloob Strategy Team | Informe Q4 Confidencial</p>
+                    </footer>
+                </div>
+            );
+        };
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+</body>
+</html>
